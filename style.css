@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #faf6ec;
+  color: #1e343b;
+  font:
+    16px/1.55 "DM Sans",
+    system-ui,
+    sans-serif;
+}
+main {
+  max-width: 1080px;
+  margin: auto;
+  padding: clamp(18px, 5vw, 56px);
+}
+header,
+form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+h1 {
+  font:
+    normal clamp(32px, 6vw, 68px)/1.05 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+button {
+  white-space: nowrap;
+  border: 0;
+  border-radius: 50px;
+  padding: 13px 20px;
+  background: #183840;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+button[aria-pressed="false"] {
+  background: #586970;
+}
+section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(#fb8463, #ffc37b 53%, #f4ca94);
+  height: clamp(310px, 53vh, 560px);
+  margin-top: 32px;
+}
+section.night {
+  background: linear-gradient(#282451, #9377bd 46%, #ffe5ce);
+}
+section div {
+  position: absolute;
+  inset: 0;
+}
+div.sun {
+  width: 22%;
+  height: auto;
+  aspect-ratio: 1;
+  inset: 17% auto auto 56%;
+  background: #fff5b7;
+  border-radius: 50%;
+}
+.mountains {
+  background: #bc5651;
+  clip-path: polygon(
+    0 38%,
+    14% 30%,
+    32% 54%,
+    46% 41%,
+    63% 59%,
+    78% 51%,
+    94% 32%,
+    100% 35%,
+    100% 100%,
+    0 100%
+  );
+}
+.night .mountains {
+  background: #53517d;
+}
+div.water {
+  top: 61%;
+  background:
+    repeating-linear-gradient(178deg, #ffffff1f 0 1px, transparent 2px 9px),
+    linear-gradient(#5eb3ab, #144355);
+}
+.night .water {
+  filter: hue-rotate(45deg);
+}
+.coast {
+  background: #12373d;
+  clip-path: polygon(
+    0 40%,
+    19% 62%,
+    27% 70%,
+    10% 72%,
+    40% 85%,
+    55% 100%,
+    0 100%
+  );
+}
+.scene {
+  position: absolute;
+  z-index: 10000;
+  bottom: 18px;
+  right: 18px;
+  background: #fffdf7;
+  color: #183840;
+  font-size: 14px;
+}
+p {
+  font-size: 15px;
+  color: #445453;
+}
+form {
+  margin-top: 28px;
+  gap: 6%;
+}
+label {
+  flex: 1;
+  font-weight: 650;
+}
+output {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+input {
+  width: 100%;
+  display: block;
+  accent-color: #155956;
+  margin: 15px 0;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #008175;
+  outline-offset: 4px;
+}
+@media (max-width: 600px) {
+  form {
+    display: block;
+  }
+  button {
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+  header {
+    gap: 10px;
+  }
+}
